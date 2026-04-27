@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Kaos Polos</title>
+    <style>
+        :root {
+            --black: #333;
+            --white: #ffffff;
+            --softpink: #ffafcc;
+        }
+
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f9f9f9; 
+        }
+        
+        /* Navigation - Logo Tetap Ada */
+        header { 
+            background: var(--black); 
+            color: white; 
+            padding: 1rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        nav a { color: white; margin: 0 10px; text-decoration: none; cursor: pointer; }
+
+        /* Hero Section - SEKARANG MENGGUNAKAN GAMBAR PRODUK */
+        .hero { 
+            /* Mengganti background softblue dengan gambar */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('images/produk-toko.jpg.jpeg') no-repeat center center/cover; 
+            min-height: 450px; 
+            padding: 40px 20px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; /* Teks diubah ke putih agar terlihat jelas di atas gambar */
+        }
+        
+        .hero h1 { font-size: 2.5rem; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { margin-bottom: 20px; font-size: 1.1rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+        
+        .btn-main { 
+            background: var(--white); 
+            color: var(--black); 
+            padding: 12px 25px; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--softpink); color: white; }
+
+        /* Product Section */
+        .container { padding: 2rem; max-width: 1000px; margin: auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 10px; text-align: center; }
+        .card img { width: 100%; border-radius: 5px; height: 200px; object-fit: cover; }
+        .card h3 { margin: 10px 0; }
+        .price { font-weight: bold; color: var(--black); display: block; margin-bottom: 10px; }
+        .btn-buy { background: var(--softpink); color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+
+        /* Sections Visibility */
+        #home, #produk, #keranjang { display: none; }
+        #home.active, #produk.active, #keranjang.active { display: block; }
+
+        /* Cart Styles */
+        .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 10px 0; }
+        textarea { width: 100%; height: 80px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; padding: 10px; box-sizing: border-box; }
+        footer { background: var(--black); color: white; text-align: center; padding: 1rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><strong>KAOS PREMIUM</strong></div>
+        <nav>
+            <a onclick="showSection('home')">Home</a>
+            <a onclick="showSection('produk')">Produk</a>
+            <a onclick="showSection('keranjang')">Keranjang (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Selamat Datang di Toko Online</h1>
+                <p>Koleksi Kaos Polos Terbaik untuk Kamu</p>
+                <button class="btn-main" onclick="showSection('produk')">Lihat Produk Sekarang</button>
+            </div>
+        </section>
+
+        <section id="produk" class="container">
+            <button onclick="showSection('home')" style="margin-bottom: 20px; cursor: pointer; border: none; padding: 5px 10px; border-radius: 3px;">← Kembali</button>
+            <h2>Koleksi Produk Kami</h2>
+            <div class="product-grid">
+                <div class="card">
+                    <img src="images/hitam.jpg.jpeg" alt="Kaos Hitam">
+                    <h3>Kaos Polos Black</h3>
+                    <span class="price">Rp 50.000</span>
+                    <input type="number" id="qty-black" value="1" min="1" style="width: 45px; margin-bottom: 5px;">
+                    <button class="btn-buy" onclick="addToCart('Kaos Black', 50000, 'qty-black')">Tambah ke Keranjang</button>
+                </div>
+                <div class="card">
+                    <img src="images/putih.jpg.jpeg" alt="Kaos Putih">
+                    <h3>Kaos Polos White</h3>
+                    <span class="price">Rp 50.000</span>
+                    <input type="number" id="qty-white" value="1" min="1" style="width: 45px; margin-bottom: 5px;">
+                    <button class="btn-buy" onclick="addToCart('Kaos White', 50000, 'qty-white')">Tambah ke Keranjang</button>
+                </div>
+                <div class="card">
+                    <img src="images/softblue.jpg.jpeg" alt="Kaos Soft Blue">
+                    <h3>Kaos Polos Soft Blue</h3>
+                    <span class="price">Rp 55.000</span>
+                    <input type="number" id="qty-blue" value="1" min="1" style="width: 45px; margin-bottom: 5px;">
+                    <button class="btn-buy" onclick="addToCart('Kaos Soft Blue', 55000, 'qty-blue')">Tambah ke Keranjang</button>
+                </div>
+                <div class="card">
+                    <img src="images/softpink.jpg.jpeg" alt="Kaos Soft Pink">
+                    <h3>Kaos Polos Soft Pink</h3>
+                    <span class="price">Rp 55.000</span>
+                    <input type="number" id="qty-pink" value="1" min="1" style="width: 45px; margin-bottom: 5px;">
+                    <button class="btn-buy" onclick="addToCart('Kaos Soft Pink', 55000, 'qty-pink')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="keranjang" class="container">
+            <h2>Keranjang Belanja</h2>
+            <div id="cart-list"></div>
+            <hr>
+            <p><strong>Total: <span id="total-price">Rp 0</span></strong></p>
+            <label>Alamat Lengkap:</label>
+            <textarea id="alamat" placeholder="Masukkan nama, no hp, dan alamat lengkap pengiriman..."></textarea>
+            <button class="btn-main" style="background: #25D366; color: white; width: 100%; margin-top: 15px;" onclick="sendWA()">Kirim via WhatsApp</button>
+            <button onclick="showSection('produk')" style="margin-top: 10px; width: 100%; border: none; background: none; text-decoration: underline; cursor: pointer;">Lanjut Belanja</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Toko Kaos Polos Karina - ABI 8 209250188 </p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0); 
+        }
+
+        function addToCart(name, price, qtyId) {
+            let qty = document.getElementById(qtyId).value;
+            cart.push({ name, price, qty: parseInt(qty) });
+            updateCart();
+            alert(name + " berhasil ditambahkan!");
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            let list = document.getElementById('cart-list');
+            let total = 0;
+            list.innerHTML = "";
+            cart.forEach((item) => {
+                total += (item.price * item.qty);
+                list.innerHTML += `<div class="cart-item"><span>${item.name} (${item.qty} pcs)</span> <span>Rp ${(item.price * item.qty).toLocaleString()}</span></div>`;
+            });
+            document.getElementById('total-price').innerText = "Rp " + total.toLocaleString();
+        }
+
+        function sendWA() {
+            let alamat = document.getElementById('alamat').value;
+            if(cart.length === 0) return alert("Keranjang masih kosong!");
+            if(!alamat) return alert("Harap isi alamat pengiriman!");
+            
+            let msg = "Halo Admin, saya mau order:%0A%0A";
+            cart.forEach(i => msg += `- ${i.name} (${i.qty} pcs)%0A`);
+            msg += `%0A*Total Belanja:* ${document.getElementById('total-price').innerText}`;
+            msg += `%0A%0A*Alamat:* %0A${alamat}`;
+            
+            let phone = "6289531508088"; 
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
